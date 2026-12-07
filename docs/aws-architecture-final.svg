@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 950" width="1500" height="950" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#232F3E"/></marker>
+<marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8795A6"/></marker>
+<symbol id="ec2" viewBox="0 0 64 64"><rect width="64" height="64" rx="6" fill="#ED7100"/><rect x="17" y="17" width="30" height="30" fill="none" stroke="#fff" stroke-width="3"/><rect x="25" y="25" width="14" height="14" fill="#fff"/><g stroke="#fff" stroke-width="3"><path d="M24 10v7M32 10v7M40 10v7M24 47v7M32 47v7M40 47v7M10 24h7M10 32h7M10 40h7M47 24h7M47 32h7M47 40h7"/></g></symbol>
+<symbol id="rds" viewBox="0 0 64 64"><rect width="64" height="64" rx="6" fill="#C925D1"/><g fill="none" stroke="#fff" stroke-width="3"><ellipse cx="32" cy="18" rx="16" ry="6"/><path d="M16 18v28c0 3.3 7.2 6 16 6s16-2.7 16-6V18"/><path d="M16 32c0 3.3 7.2 6 16 6s16-2.7 16-6"/></g></symbol>
+<symbol id="igw" viewBox="0 0 64 64"><rect width="64" height="64" rx="6" fill="#8C4FFF"/><g fill="none" stroke="#fff" stroke-width="3"><circle cx="32" cy="32" r="17"/><ellipse cx="32" cy="32" rx="7" ry="17"/><path d="M15 32h34"/></g></symbol>
+<symbol id="alb" viewBox="0 0 64 64"><rect width="64" height="64" rx="6" fill="#8C4FFF"/><g fill="none" stroke="#fff" stroke-width="3"><circle cx="32" cy="16" r="6"/><circle cx="16" cy="48" r="6"/><circle cx="48" cy="48" r="6"/><path d="M29 21L18 43M35 21L46 43"/></g></symbol>
+<symbol id="user" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#232F3E"/><circle cx="32" cy="24" r="9" fill="#fff"/><path d="M14 52c2-12 10-17 18-17s16 5 18 17z" fill="#fff"/></symbol>
+</defs>
+<rect width="1500" height="950" fill="#fff"/>
+<text x="40" y="48" font-size="26" font-weight="bold" fill="#232F3E">3-Tier Attendance System on AWS (2 Availability Zones)</text>
+<text x="40" y="74" font-size="15" fill="#545B64">Web and app tiers run in both AZs. RDS is a single instance in AZ A; its subnet group spans both AZs.</text>
+
+<use href="#user" x="62" y="442" width="56" height="56"/>
+<text x="90" y="516" font-size="13" text-anchor="middle" fill="#232F3E">Users</text>
+<text x="90" y="532" font-size="13" text-anchor="middle" fill="#232F3E">(browser)</text>
+<use href="#user" x="62" y="612" width="56" height="56"/>
+<text x="90" y="686" font-size="13" text-anchor="middle" fill="#232F3E">Admin</text>
+<text x="90" y="702" font-size="13" text-anchor="middle" fill="#232F3E">(your PC)</text>
+
+<rect x="190" y="90" width="1300" height="800" fill="none" stroke="#232F3E" stroke-width="2"/>
+<text x="205" y="114" font-size="16" font-weight="bold" fill="#232F3E">AWS Cloud</text>
+<rect x="210" y="125" width="1260" height="730" fill="none" stroke="#00A4A6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="225" y="148" font-size="14" fill="#00807F">Region: ap-southeast-2 (Sydney)</text>
+<rect x="230" y="165" width="1220" height="670" fill="none" stroke="#8C4FFF" stroke-width="2"/>
+<text x="245" y="188" font-size="14" font-weight="bold" fill="#6B2FD9">VPC  attendance  10.0.0.0/16</text>
+
+<rect x="365" y="205" width="1060" height="290" fill="none" stroke="#7D8998" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="380" y="226" font-size="13" fill="#545B64">Availability Zone A</text>
+<rect x="390" y="245" width="310" height="240" fill="#F2F8E9" stroke="#7AA116" stroke-width="2"/>
+<text x="404" y="270" font-size="15" font-weight="bold" fill="#5F7F0F">Public subnet</text>
+<text x="404" y="288" font-size="12" fill="#545B64">route: 0.0.0.0/0 to Internet gateway</text>
+<rect x="420" y="305" width="250" height="165" rx="6" fill="#fff" stroke="#DD344C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="432" y="323" font-size="12" font-weight="bold" fill="#DD344C">web-sg</text>
+<use href="#ec2" x="517" y="340" width="56" height="56"/>
+<text x="545" y="418" font-size="14" font-weight="bold" text-anchor="middle" fill="#232F3E">Web server A</text>
+<text x="545" y="436" font-size="12" text-anchor="middle" fill="#545B64">EC2 · Nginx</text>
+<text x="545" y="453" font-size="12" text-anchor="middle" fill="#545B64">serves page, proxies /api/</text>
+<rect x="740" y="245" width="310" height="240" fill="#EAF3FA" stroke="#147EBA" stroke-width="2"/>
+<text x="754" y="270" font-size="15" font-weight="bold" fill="#0F6192">Private subnet (app)</text>
+<text x="754" y="288" font-size="12" fill="#545B64">route: local only</text>
+<rect x="770" y="305" width="250" height="165" rx="6" fill="#fff" stroke="#DD344C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="782" y="323" font-size="12" font-weight="bold" fill="#DD344C">app-sg</text>
+<use href="#ec2" x="867" y="340" width="56" height="56"/>
+<text x="895" y="418" font-size="14" font-weight="bold" text-anchor="middle" fill="#232F3E">App server A</text>
+<text x="895" y="436" font-size="12" text-anchor="middle" fill="#545B64">EC2 · Flask + Gunicorn</text>
+<text x="895" y="453" font-size="12" text-anchor="middle" fill="#545B64">no public IP</text>
+<rect x="1090" y="245" width="310" height="240" fill="#EAF3FA" stroke="#147EBA" stroke-width="2"/>
+<text x="1104" y="270" font-size="15" font-weight="bold" fill="#0F6192">Private subnet (database)</text>
+<text x="1104" y="288" font-size="12" fill="#545B64">route: local only</text>
+<rect x="1120" y="305" width="250" height="165" rx="6" fill="#fff" stroke="#DD344C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1132" y="323" font-size="12" font-weight="bold" fill="#DD344C">db-sg</text>
+<use href="#rds" x="1217" y="340" width="56" height="56"/>
+<text x="1245" y="418" font-size="14" font-weight="bold" text-anchor="middle" fill="#232F3E">RDS MySQL</text>
+<text x="1245" y="436" font-size="12" text-anchor="middle" fill="#545B64">db.t3.micro · Single-AZ</text>
+<text x="1245" y="453" font-size="12" font-weight="bold" text-anchor="middle" fill="#1D7A46">Public access: No</text>
+<path d="M672 370 L768 370" stroke="#232F3E" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="720" y="360" font-size="12" text-anchor="middle" fill="#232F3E">TCP 5000</text>
+<path d="M1022 370 L1118 370" stroke="#232F3E" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="1070" y="360" font-size="12" text-anchor="middle" fill="#232F3E">TCP 3306</text>
+<rect x="365" y="520" width="1060" height="290" fill="none" stroke="#7D8998" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="380" y="541" font-size="13" fill="#545B64">Availability Zone B</text>
+<rect x="390" y="560" width="310" height="240" fill="#F2F8E9" stroke="#7AA116" stroke-width="2"/>
+<text x="404" y="585" font-size="15" font-weight="bold" fill="#5F7F0F">Public subnet</text>
+<text x="404" y="603" font-size="12" fill="#545B64">route: 0.0.0.0/0 to Internet gateway</text>
+<rect x="420" y="620" width="250" height="165" rx="6" fill="#fff" stroke="#DD344C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="432" y="638" font-size="12" font-weight="bold" fill="#DD344C">web-sg</text>
+<use href="#ec2" x="517" y="655" width="56" height="56"/>
+<text x="545" y="733" font-size="14" font-weight="bold" text-anchor="middle" fill="#232F3E">Web server B</text>
+<text x="545" y="751" font-size="12" text-anchor="middle" fill="#545B64">EC2 · Nginx</text>
+<text x="545" y="768" font-size="12" text-anchor="middle" fill="#545B64">serves page, proxies /api/</text>
+<rect x="740" y="560" width="310" height="240" fill="#EAF3FA" stroke="#147EBA" stroke-width="2"/>
+<text x="754" y="585" font-size="15" font-weight="bold" fill="#0F6192">Private subnet (app)</text>
+<text x="754" y="603" font-size="12" fill="#545B64">route: local only</text>
+<rect x="770" y="620" width="250" height="165" rx="6" fill="#fff" stroke="#DD344C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="782" y="638" font-size="12" font-weight="bold" fill="#DD344C">app-sg</text>
+<use href="#ec2" x="867" y="655" width="56" height="56"/>
+<text x="895" y="733" font-size="14" font-weight="bold" text-anchor="middle" fill="#232F3E">App server B</text>
+<text x="895" y="751" font-size="12" text-anchor="middle" fill="#545B64">EC2 · Flask + Gunicorn</text>
+<text x="895" y="768" font-size="12" text-anchor="middle" fill="#545B64">no public IP</text>
+<rect x="1090" y="560" width="310" height="240" fill="none" stroke="#147EBA" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1104" y="585" font-size="15" font-weight="bold" fill="#0F6192">Private subnet (database)</text>
+<text x="1104" y="603" font-size="12" fill="#545B64">route: local only</text>
+<text x="1104" y="760" font-size="12" fill="#545B64">No instance here. Required so the RDS</text>
+<text x="1104" y="776" font-size="12" fill="#545B64">subnet group spans two AZs.</text>
+<path d="M672 685 L768 685" stroke="#232F3E" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="720" y="675" font-size="12" text-anchor="middle" fill="#232F3E">TCP 5000</text>
+<path d="M672 385 L768 672" stroke="#8795A6" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowg)"/>
+<path d="M672 672 L768 385" stroke="#8795A6" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowg)"/>
+<path d="M1022 700 L1190 472" stroke="#232F3E" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="1176" y="516" font-size="12" fill="#232F3E">TCP 3306</text>
+<use href="#igw" x="194" y="500" width="56" height="56"/>
+<text x="222" y="484" font-size="11" text-anchor="middle" fill="#232F3E">Internet</text>
+<text x="222" y="497" font-size="11" text-anchor="middle" fill="#232F3E">gateway</text>
+<path d="M252 514 L418 382" stroke="#232F3E" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M252 542 L418 676" stroke="#232F3E" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M122 468 L192 516" stroke="#232F3E" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="128" y="452" font-size="12" fill="#232F3E">HTTP 80</text>
+<path d="M122 632 L204 562" stroke="#232F3E" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)"/>
+<text x="30" y="585" font-size="12" fill="#232F3E">SSH 22</text>
+<text x="30" y="600" font-size="11" fill="#545B64">my IP only</text>
+<rect x="40" y="908" width="34" height="18" rx="3" fill="none" stroke="#DD344C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="84" y="922" font-size="13" fill="#232F3E">Security group</text>
+<path d="M220 917 L262 917" stroke="#232F3E" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="272" y="922" font-size="13" fill="#232F3E">Allowed inbound traffic</text>
+<path d="M450 917 L492 917" stroke="#8795A6" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowg)"/>
+<text x="502" y="922" font-size="13" fill="#232F3E">Optional cross-AZ failover (Nginx upstream)</text>
+<rect x="800" y="908" width="18" height="18" fill="#F2F8E9" stroke="#7AA116" stroke-width="2"/>
+<text x="826" y="922" font-size="13" fill="#232F3E">Public subnet</text>
+<rect x="950" y="908" width="18" height="18" fill="#EAF3FA" stroke="#147EBA" stroke-width="2"/>
+<text x="976" y="922" font-size="13" fill="#232F3E">Private subnet</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0OTFmMmI4Zi1hMDIxLTRjOTEtOWEwMy1iMjEzZGY2MTkyMzMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBhQetmzT6fGGckAx1sG5jEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1ZmUwYmYzMy0yY2QzLTQ3ODQtYjMxYi1lN2QxYTU1OTZiNTJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoQOnYKS8gyKzLs3tMN5JtYgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggWWel6qkH7efVnpMAvRU78sF53ri6KGZPKuPqaIdJsEmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMKfwGRAN9zhqfpn/XGx0e0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILeiICKzGyFrzKGI1OrDmCl5QNucLU3PeZB+BR02YQGgZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSxhZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ5MWYyYjhmLWEwMjEtNGM5MS05YTAzLWIyMTNkZjYxOTIzMy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjY1ZmRhNTM5LWM4NGUtNDBiOS1iMjNjLTg2MDU1OTUzNzUyZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBZZ6XqqQft59WekwC9FTvywXneuLooZk8q4+poh0mwSaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggHVQDUzG83afVep8aOHjz6P+QCHCWEHc15iB/4lulIGyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggOhdtGmuYnn//BGAVm5D7XMP2qsi6lkbqm5euR2ob1KN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHRKk6RNalP+kZFkVGmLlOfx1QgQRN5E0JBu5S+WydNJ4g9iEuErUFuZ3OjA47TanrfDaGtJnsJubbEurP0Z0ag=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --surface: #ffffff; --ink: #1c2733; --muted: #5b6b7b;
+    --line: #d9e0e7; --brand: #1f5fbf; --ok: #1d7a46; --bad: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11181f; --surface: #1a232c; --ink: #e8eef4; --muted: #92a1b0;
+            --line: #2c3a47; --brand: #6aa3f5; --ok: #5cc98b; --bad: #f2877f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.5rem; margin: 0 0 16px; }
+  nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  nav button { background: none; border: 0; padding: 10px 14px; color: var(--muted);
+               font: inherit; cursor: pointer; border-bottom: 2px solid transparent; }
+  nav button[aria-selected="true"] { color: var(--brand); border-color: var(--brand); font-weight: 600; }
+  section[hidden] { display: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  input, button.btn { font: inherit; padding: 8px 10px; border: 1px solid var(--line);
+         border-radius: 6px; background: var(--surface); color: var(--ink); }
+  button.btn { background: var(--brand); color: #fff; border-color: var(--brand); cursor: pointer; }
+  button.link { background: none; border: 0; color: var(--bad); cursor: pointer; font: inherit; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface);
+          border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  tr:last-child td { border-bottom: 0; }
+  .wrap { overflow-x: auto; }
+  .msg { min-height: 1.5em; margin-top: 12px; color: var(--muted); }
+  .msg.error { color: var(--bad); }
+  .low { color: var(--bad); font-weight: 600; } .good { color: var(--ok); font-weight: 600; }
+  .empty { color: var(--muted); padding: 16px 0; }
+  label.opt { margin-right: 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Attendance</h1>
+  <nav role="tablist">
+    <button role="tab" data-tab="mark" aria-selected="true">Mark attendance</button>
+    <button role="tab" data-tab="students" aria-selected="false">Students</button>
+    <button role="tab" data-tab="report" aria-selected="false">Report</button>
+  </nav>
+
+  <section id="mark">
+    <div class="bar">
+      <label for="day">Date</label><input type="date" id="day">
+      <button class="btn" id="save">Save attendance</button>
+    </div>
+    <div class="wrap"><table><thead><tr><th>Roll no</th><th>Name</th><th>Status</th></tr></thead>
+      <tbody id="markRows"></tbody></table></div>
+  </section>
+
+  <section id="students" hidden>
+    <div class="bar">
+      <input id="roll" placeholder="Roll number" aria-label="Roll number">
+      <input id="sname" placeholder="Student name" aria-label="Student name">
+      <button class="btn" id="add">Add student</button>
+    </div>
+    <div class="wrap"><table><thead><tr><th>Roll no</th><th>Name</th><th></th></tr></thead>
+      <tbody id="studentRows"></tbody></table></div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="wrap"><table><thead><tr><th>Roll no</th><th>Name</th><th>Present</th><th>Days</th><th>Attendance</th></tr></thead>
+      <tbody id="reportRows"></tbody></table></div>
+  </section>
+
+  <p class="msg" id="msg" role="status"></p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function say(text, error = false) { const m = $('msg'); m.textContent = text; m.className = 'msg' + (error ? ' error' : ''); }
+
+async function api(path, options) {
+  const res = await fetch('/api' + path, options);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || 'Something went wrong. Try again.');
+  return body;
+}
+const post = (path, data) => api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+
+document.querySelectorAll('nav button').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b === btn));
+  ['mark', 'students', 'report'].forEach(t => $(t).hidden = t !== btn.dataset.tab);
+  say('');
+  ({ mark: loadMark, students: loadStudents, report: loadReport })[btn.dataset.tab]().catch(e => say(e.message, true));
+});
+
+async function loadMark() {
+  const rows = await api('/attendance?date=' + $('day').value);
+  $('markRows').innerHTML = rows.length ? rows.map(r => `
+    <tr data-id="${r.id}"><td>${esc(r.roll_no)}</td><td>${esc(r.name)}</td><td>
+      <label class="opt"><input type="radio" name="s${r.id}" value="Present" ${r.status !== 'Absent' ? 'checked' : ''}> Present</label>
+      <label class="opt"><input type="radio" name="s${r.id}" value="Absent" ${r.status === 'Absent' ? 'checked' : ''}> Absent</label>
+    </td></tr>`).join('') : '<tr><td colspan="3" class="empty">No students yet. Add some in the Students tab.</td></tr>';
+}
+
+$('save').onclick = async () => {
+  const records = [...$('markRows').querySelectorAll('tr[data-id]')].map(tr => ({
+    student_id: +tr.dataset.id, status: tr.querySelector('input:checked').value }));
+  if (!records.length) return say('Add students before saving attendance.', true);
+  try { say((await post('/attendance', { date: $('day').value, records })).message); }
+  catch (e) { say(e.message, true); }
+};
+$('day').onchange = () => loadMark().catch(e => say(e.message, true));
+
+async function loadStudents() {
+  const rows = await api('/students');
+  $('studentRows').innerHTML = rows.length ? rows.map(r => `
+    <tr><td>${esc(r.roll_no)}</td><td>${esc(r.name)}</td>
+    <td><button class="link" onclick="removeStudent(${r.id})">Delete</button></td></tr>`).join('')
+    : '<tr><td colspan="3" class="empty">No students yet.</td></tr>';
+}
+$('add').onclick = async () => {
+  try {
+    await post('/students', { roll_no: $('roll').value, name: $('sname').value });
+    $('roll').value = $('sname').value = ''; say('Student added.'); loadStudents();
+  } catch (e) { say(e.message, true); }
+};
+async function removeStudent(id) {
+  if (!confirm('Delete this student and their attendance records?')) return;
+  await api('/students/' + id, { method: 'DELETE' }); say('Student deleted.'); loadStudents();
+}
+
+async function loadReport() {
+  const rows = await api('/report');
+  $('reportRows').innerHTML = rows.length ? rows.map(r => `
+    <tr><td>${esc(r.roll_no)}</td><td>${esc(r.name)}</td><td>${r.present}</td><td>${r.total}</td>
+    <td class="${r.percent === null ? '' : r.percent < 75 ? 'low' : 'good'}">${r.percent === null ? 'No data' : r.percent + '%'}</td></tr>`).join('')
+    : '<tr><td colspan="5" class="empty">No students yet.</td></tr>';
+}
+
+$('day').value = new Date().toISOString().slice(0, 10);
+loadMark().catch(e => say(e.message, true));
+</script>
+</body>
+</html>
